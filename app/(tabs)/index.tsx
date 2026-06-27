@@ -41,7 +41,7 @@ export default function HomeScreen() {
     return filtered.reduce((sum: number, exp: Expense) => sum + exp.amount, 0);
   };
 
-  // ---------- add expense ----------
+  // add function
   const handleAddExpense = (): void => {
     const name: string = itemName.trim();
     const amount: number = parseFloat(itemAmount);
@@ -56,7 +56,7 @@ export default function HomeScreen() {
     }
 
     const newExpense: Expense = {
-      id: Date.now(), // simple unique id
+      id: Date.now(), //simple id
       name: name,
       amount: amount,
       category: selectedCategory,
@@ -66,7 +66,7 @@ export default function HomeScreen() {
     setExpenses((prev: Expense[]) => [...prev, newExpense]);
     setItemName('');
     setItemAmount('');
-    // keep selected category as is
+
   };
 
   // delete expense 
@@ -74,7 +74,7 @@ export default function HomeScreen() {
     setExpenses((prev: Expense[]) => prev.filter((exp: Expense) => exp.id !== id));
   };
 
-  // get icon for category
+  // icons per categoroy
   const getCategoryIcon = (category: string): string => {
     switch (category) {
       case 'Food': return '🍟';
@@ -84,7 +84,7 @@ export default function HomeScreen() {
     }
   };
 
-  // ---------- render ----------
+  // -total expense display
   const filteredExpenses: Expense[] = getFilteredExpenses();
   const total: number = getTotal();
 
@@ -138,7 +138,7 @@ export default function HomeScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* Filter chips - black when selected */}
+        {/* Filter chips */}
         <View style={styles.categoryChips}>
           {categories.map((cat: string) => (
             <TouchableOpacity
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
     borderColor: '#e5e7eb',
   },
   chipButtonActive: {
-    backgroundColor: '#1f2937', // black when selected
+    backgroundColor: '#1f2937',
     borderColor: '#1f2937',
   },
   chipText: {
@@ -316,7 +316,7 @@ const styles = StyleSheet.create({
     fontWeight: '400',
   },
   chipTextActive: {
-    color: '#ffffff', // white text on black chip
+    color: '#ffffff',
   },
   expenseList: {
     flexDirection: 'column',
@@ -356,8 +356,8 @@ const styles = StyleSheet.create({
     color: '#dc2626'
   },
   deleteIcon: {
-    fontSize: 20,
-    color: '#dc2626'
+    fontSize: 15,
+    color: '#ee4343ff'
   },
   emptyText: {
     textAlign: 'center',
